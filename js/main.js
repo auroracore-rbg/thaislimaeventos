@@ -292,6 +292,28 @@ filterBtns.forEach(btn => {
   });
 })();
 
+/* ── MENU CARDS (accordion) ── */
+(function () {
+  const toggles = document.querySelectorAll('.menu-card-toggle');
+  if (!toggles.length) return;
+
+  toggles.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.menu-card');
+      const isOpen = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+      // Fecha os outros cards para manter a leitura organizada
+      document.querySelectorAll('.menu-card.open').forEach(other => {
+        if (other === card) return;
+        other.classList.remove('open');
+        const otherBtn = other.querySelector('.menu-card-toggle');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  });
+})();
+
 /* ── COUNTER ANIMATION (stats) ── */
 (function () {
   const stats   = document.querySelectorAll('.stat strong');

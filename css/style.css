@@ -576,6 +576,185 @@ h1,h2,h3,h4,h5 {
 .service-link:hover { gap: .75rem; color: var(--dark); }
 
 /* ============================================================
+   MENU (OPÇÕES DE MENU)
+   ============================================================ */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.menu-card {
+  background: var(--white);
+  border: 1px solid rgba(201,169,110,.18);
+  border-radius: var(--radius-md);
+  padding: 0;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.menu-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  height: 3px; width: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+.menu-card:hover,
+.menu-card.open {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(201,169,110,.4);
+}
+
+/* Cabeçalho clicável (abre/fecha o cardápio) */
+.menu-card-toggle {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  text-align: left;
+  padding: 2rem 2.25rem;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.menu-card-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.menu-card-icon {
+  width: 48px; height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--gold-light), var(--cream-2));
+  color: var(--gold-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem;
+  transition: var(--transition);
+}
+.menu-card.open .menu-card-icon {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+.menu-card-titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+
+.menu-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--dark);
+}
+
+.menu-card-sub {
+  font-size: .875rem;
+  color: var(--text-light);
+  line-height: 1.55;
+}
+
+.menu-card-chevron {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--cream-2);
+  border: 1px solid rgba(201,169,110,.35);
+  color: var(--gold-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem;
+  transition: transform var(--transition), background var(--transition);
+}
+.menu-card.open .menu-card-chevron {
+  transform: rotate(180deg);
+  background: var(--gold);
+  color: var(--dark);
+}
+
+/* Corpo expansível */
+.menu-card-body {
+  display: none;
+  padding: 0 2.25rem 2rem;
+}
+.menu-card.open .menu-card-body {
+  display: block;
+  animation: menuBodyIn .35s ease;
+}
+@keyframes menuBodyIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.menu-card-body .menu-options {
+  padding-top: 1.35rem;
+  border-top: 1px dashed rgba(201,169,110,.35);
+}
+
+.menu-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.menu-option h4 {
+  font-family: var(--font-sans);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: .5rem;
+}
+
+.menu-option ul {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.menu-option li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: .925rem;
+  color: var(--text);
+  line-height: 1.55;
+}
+.menu-option li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: .62em;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.menu-option li strong {
+  font-weight: 600;
+  color: var(--dark-2);
+}
+.menu-option li em {
+  font-style: italic;
+  color: var(--text-light);
+}
+
+.menu-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: 2rem;
+  font-size: .88rem;
+  color: var(--text-light);
+  text-align: center;
+}
+.menu-note i { color: var(--gold); }
+
+/* ============================================================
    PORTFOLIO
    ============================================================ */
 .portfolio-filters {
@@ -1264,6 +1443,7 @@ h1,h2,h3,h4,h5 {
     max-width: calc(50% - 1.75rem);
   }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-grid { grid-template-columns: 1fr; }
   .diferenciais-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
   .about-img-accent { right: -1rem; bottom: -1rem; }
@@ -1313,6 +1493,12 @@ h1,h2,h3,h4,h5 {
     max-width: 100%;
   }
   .service-card { padding: 2rem 1.5rem; }
+  .menu-card-toggle { padding: 1.5rem 1.25rem; gap: .85rem; }
+  .menu-card-body { padding: 0 1.25rem 1.5rem; }
+  .menu-card-title { font-size: 1.3rem; }
+  .menu-card-icon { width: 42px; height: 42px; font-size: 1rem; }
+  .menu-card-chevron { width: 28px; height: 28px; }
+  .menu-option li { font-size: .9rem; }
   .portfolio-grid { grid-template-columns: 1fr; }
   .diferenciais-grid { grid-template-columns: 1fr; gap: 1rem; }
 
