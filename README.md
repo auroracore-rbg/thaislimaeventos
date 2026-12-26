@@ -15,6 +15,7 @@ images/             Fotos reais do buffet (galeria e seção sobre) + logo TL Bu
 
 - `#sobre` — apresentação, fotos `images/sobre-principal.jpg` e `images/sobre-acento.jpg`
 - `#servicos` — 3 cards: Buffet Completo, Mão de Obra, Personal Chef
+- `#menu` — seção "Opções de Menu": 6 cards interativos em accordion (clique para abrir e ver os itens): Buffet Completo, Finger Food, Brunch, Coffee Break, Corporativo e Festa Junina. Um card aberto por vez; cada botão usa `aria-expanded` + `aria-controls` (`menu-body-*`). Todo o texto do menu está no HTML — não há PDF para baixar.
 - `#portfolio` — carrossel `#galleryTrack` com filtros por `data-grupo` (`buffet`, `festa-junina`, `personal-chef`)
 - `#diferenciais` — banner com 4 diferenciais
 - `#depoimentos` — carrossel `#testimonialsTrack` com 9 depoimentos reais de clientes (WhatsApp)
@@ -56,6 +57,9 @@ O Cloudflare faz o deploy em ~2 minutos. (O botão "Edit code" do Cloudflare só
 - Título/meta da página: "Thais Lima Eventos | Buffet"
 - Favicon: `images/logo-tl-buffet.png`
 - Layout mobile dos cards de serviços corrigido (1 coluna no celular, 2 no tablet) — `.services-grid .service-card` usa flex-basis, por isso o breakpoint sobrescreve `flex`/`max-width` e não `grid-template-columns`.
+- Nova seção `#menu` (link "Menu" no topo): cardápios clicáveis com os itens de cada menu (accordion em `js/main.js` + CSS `.menu-card*`).
+- Card **Festa Junina** adicionado: Mesa típica junina (caldo de feijão, milho cozido, salgadinhos assados, cachorro-quente, pipoca de Leite Ninho, paçoca, doce de amendoim, canjica, curau, bolo de fubá e bolo de coco).
+- Botão "Baixar menu em PDF" removido e arquivo `docs/menu-buffet.pdf` excluído — o conteúdo do menu foi embutido no site.
 
 ## Pendências / próximos passos
 
