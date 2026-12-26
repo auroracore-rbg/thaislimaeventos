@@ -1259,7 +1259,10 @@ h1,h2,h3,h4,h5 {
    RESPONSIVE — TABLET
    ============================================================ */
 @media (max-width: 1024px) {
-  .services-grid  { grid-template-columns: repeat(2, 1fr); }
+  .services-grid .service-card {
+    flex: 0 0 calc(50% - 1.75rem);
+    max-width: calc(50% - 1.75rem);
+  }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
   .diferenciais-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
@@ -1304,7 +1307,12 @@ h1,h2,h3,h4,h5 {
   .about-img-accent { display: none; }
   .about-badge { left: 0; top: 1rem; }
 
-  .services-grid  { grid-template-columns: 1fr; }
+  .services-grid { gap: 1.25rem; }
+  .services-grid .service-card {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .service-card { padding: 2rem 1.5rem; }
   .portfolio-grid { grid-template-columns: 1fr; }
   .diferenciais-grid { grid-template-columns: 1fr; gap: 1rem; }
 
